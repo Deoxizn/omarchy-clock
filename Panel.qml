@@ -382,6 +382,15 @@ Panel {
     if (eventsCache) eventsCache.reload()
   }
 
+  // Re-arm the panel's own SystemClock the same way refresh() does, but
+  // without touching today or the month on screen: the clock's
+  // onDateChanged moves today and only calls goToToday() when the month
+  // being browsed IS the current month, so a browsed month stays put.
+  function resync() {
+    clock.enabled = false
+    clock.enabled = true
+  }
+
   function goToToday() {
     root.viewYear = today.getFullYear()
     root.viewMonth = today.getMonth()

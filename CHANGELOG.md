@@ -2,6 +2,16 @@
 
 All notable changes to `pizza.dirty.clock` will be documented in this file. Entries below 1.0 are the upstream `fred.clock` history, kept as-is.
 
+## [1.1.1] - 2026-11-28
+
+### Fixed
+- **Bar clock and calendar lagged up to a minute after resume / clock step /
+  timezone change**: the plugin now exposes `resync` on `pizza.dirty.clock`
+  (same contract as the stock clock's resync from upstream #20255), so the
+  `hexciri-clock-resync` timer catches the Nyxiri bar clock up immediately.
+  Re-reads the time and re-arms the next tick; a month being browsed in the
+  calendar stays put.
+
 ## [1.0.1] - 2026-11-11
 
 ### Fixed

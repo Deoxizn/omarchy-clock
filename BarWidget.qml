@@ -233,6 +233,20 @@ BarWidget {
     if (panelLoader.item && panelLoader.item.refresh) panelLoader.item.refresh()
   }
 
+  // Same catch-up as refresh(), minus the parts that would disturb the
+  // calendar: no event refetch, and the panel gets resync() (re-arm only),
+  // not refresh() (which would send a browsed month back to today).
+  // The timer stops during suspend, so after a wake the label kept the time
+  // from before it for up to a minute. Re-reading displayDate puts the
+  // result on the label via onDisplayDateChanged.
+  function resync() {
+    clock.enabled = false
+    clock.enabled = true
+    displayDate = new Date()
+    recalculateBadge()
+    if (panelLoader.item && panelLoader.item.resync) panelLoader.item.resync()
+  }
+
   function broadcastClock(method) {
     var fn = bar ? (bar.moduleWidgets || bar._moduleWidgets) : null
     var candidates = [root.moduleName, "pizza.dirty.clock"]
@@ -376,6 +390,7 @@ BarWidget {
     target: "pizza.dirty.clock"
 
     function refresh(): void { root.broadcastClock("refresh") }
+    function resync(): void { root.broadcastClock("resync") }
     function cycleFormat(): void { root.cycleFormat() }
     function toggleWeekStart(): void { root.toggleWeekStart() }
     function open(): void { root.open() }
@@ -447,6 +462,7 @@ BarWidget {
     target: "pizza.dirty.clock"
 
     function refresh(): void { root.broadcastClock("refresh") }
+    function resync(): void { root.broadcastClock("resync") }
     function cycleFormat(): void { root.cycleFormat() }
     function toggleWeekStart(): void { root.toggleWeekStart() }
     function open(): void { root.open() }
